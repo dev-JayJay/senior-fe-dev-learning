@@ -7,12 +7,11 @@ export interface Data {
 
 interface TableData {
     table_data: Data[];
-    opentModal: (prev: boolean) => void;
-    setTableData: (data: Data) => void;
+    setRowData: (data: Data) => void;
 }
 
 
-export const Table = ({table_data, opentModal, setTableData}: TableData) => {
+export const Table = ({ table_data, setRowData }: TableData) => {
     return(
         <div>
             <table className="w-full">
@@ -34,10 +33,7 @@ export const Table = ({table_data, opentModal, setTableData}: TableData) => {
                                     <td>{data.name}</td>
                                     <td>{data.amount}</td>
                                     <td>{data.discription}</td>
-                                    <td><button onClick={() => {
-                                        setTableData(data);
-                                        opentModal(true)
-                                    }} className="text-xs border p-2 rounded-md">View Details</button></td>
+                                    <td><button onClick={() => setRowData(data)} className="text-xs border p-2 rounded-md">View Details</button></td>
                                 </tr>
                             )
                         })

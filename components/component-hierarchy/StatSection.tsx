@@ -6,7 +6,7 @@ interface StatSectionProps {
 
 export const StatSection= ({stats}: StatSectionProps) => {
     return (
-        <div className="grid grid-cols-3 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {
                 stats.map((stat, index) => (
                     <Stat
